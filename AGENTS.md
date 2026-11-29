@@ -1,6 +1,9 @@
 # filing-agent
 Local conversational filing-analysis app (Korean/English follow-ups, annual comparisons, saved investigations) plus a deployed static replay at filing-agent.vercel.app. Phase: maintenance; read `docs/MAINTENANCE.md` before proposing new work. Partner project: Filing Digest (inspect read-only; keep changes within filing-agent).
 
+Execution: CLOUD-OK
+UI checks in the cloud: headless Playwright against a dev server inside the VM, or the PR preview URL; never the owner's Chrome.
+
 ## Layout
 - `slice/`: local app (Python backend, `slice/web` React/Vite frontend, `slice/tests`, `slice/replay*` static replay)
 - `bench/`: model benchmark and evaluation harness
