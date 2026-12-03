@@ -1,5 +1,7 @@
 # Filing Agent
 
+> **Archived.** This project is no longer developed. It was replaced by [Filing Footnote](https://github.com/mhju0/filing-footnote).
+
 Ask follow-up questions about historical company filings and compare reported figures with their sources.
 
 **[Recorded demo](https://filing-agent.vercel.app)** · Korean and English · [Engineering notes](https://filing-agent.vercel.app/engineering-en.html) · [Filing Digest](https://github.com/mhju0/filing-digest)
