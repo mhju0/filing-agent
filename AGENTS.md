@@ -1,48 +1,33 @@
-# Filing Agent
+# filing-agent
+Local conversational filing-analysis app (Korean/English follow-ups, annual comparisons, saved investigations) plus a deployed static replay at filing-agent.vercel.app. Phase: maintenance; read `docs/MAINTENANCE.md` before proposing new work. Partner project: Filing Digest (inspect read-only; keep changes within filing-agent).
 
-Current phase: maintenance of the local application and static replay.
-Read [docs/MAINTENANCE.md](docs/MAINTENANCE.md) before proposing new work.
-[README.md](README.md) introduces the application; [docs/README.md](docs/README.md)
-indexes current guides, decisions and verification. Private planning remains local and ignored.
-Done means `scripts/check.sh` prints GATE: PASS; paste the last lines.
+Execution: CLOUD-OK
+UI checks in the cloud: headless Playwright against a dev server inside the VM, or the PR preview URL; never the owner's Chrome.
 
-Filing Digest is the partner project. Inspect it read-only and keep
-this project's changes within filing-agent.
+## Layout
+- `slice/`: local app (Python backend, `slice/web` React/Vite frontend, `slice/tests`, `slice/replay*` static replay)
+- `bench/`: model benchmark and evaluation harness
+- `release/`: publication checks, deploy and source bundle
+- `evals/`, `verification/`, `design/`: evidence and design artifacts
+- `docs/`: guides, `docs/adr/` decisions, `docs/agents/` tracker/labels/domain notes
+- `CONTEXT.md`: domain context; `DESIGN.md`: visual direction
 
-## Agent skills
+## Commands
+- Python: `python3 -m unittest discover -s <release/tests|bench/tests|slice/tests>`; publication check `python3 release/check_publication.py`
+- Web: `npm test` and `npm run build` in `slice/web` (deps via `npm ci`, set up by CI)
+- Run locally and the Ollama/PostgreSQL setup: `slice/README.md`
 
-### Issue tracker
+## Verify
+`scripts/check.sh` (full) and `scripts/check.sh --fast` (no simulator, no e2e, no PostgreSQL); ends with `GATE: PASS`.
+Full run needs a disposable PostgreSQL on 127.0.0.1:55439 (db `filing_agent_slice`); set `SLICE_DB_OK=1` to confirm. Never point it at a personal server. CI sets `CI=true` and starts the service.
+Browser/e2e checks: headless Playwright via `~/.agents/bin/heavy browser -- <cmd>`.
 
-Specs and tickets live in GitHub Issues. Before tracker operations,
-read docs/agents/issue-tracker.md.
+## Gotchas
+- Maintenance scope: reproducible defects, security, doc inaccuracies, broken links. Features, new filing coverage and hosted operation need an explicit owner decision. Do not upgrade the qualified model or runtime silently.
+- The model interprets intent only; code chooses evidence, calculates with Decimal and renders financial answers.
+- Private planning stays local and ignored. `.memory/` is private and git-ignored: read `.memory/README.md` at session start; update `.memory/handoff.md` before ending a session that changed something. Product and engineering decisions go in `docs/adr/`; owner preferences about agent work go in `.memory/decisions.md`.
+- Specs and tickets live in GitHub Issues; read `docs/agents/issue-tracker.md` and `docs/agents/triage-labels.md` before tracker or label work, `docs/agents/domain.md` before domain design.
+- antislop: apply the `antislop` skill (`~/.agents/skills/antislop/SKILL.md`) before writing product copy, code comments or UI. Mode DURING is owner-approved. Read `DESIGN.md` before UI work; if direction is missing, ask the owner.
 
-### Triage labels
-
-Use the five canonical triage labels. Before labeling issues,
-read docs/agents/triage-labels.md.
-
-### Domain docs
-
-Use one root CONTEXT.md and docs/adr/. Before domain exploration
-or design, read docs/agents/domain.md.
-
-<!-- antislop:start -->
-## antislop
-
-Apply the installed `antislop` skill during planning and implementation.
-Read its core at `~/.agents/skills/antislop/SKILL.md` before writing
-product copy, code comments, or UI; use task-specific companion skills
-when relevant and available.
-
-The owner selected DURING mode and authorized this integration.
-Reuse that choice across sessions; setup and mode confirmation are complete.
-Before UI work, read DESIGN.md or the owner's explicit visual direction.
-If direction is missing, resolve it with the owner before designing.
-Apply the skill's UI delivery checks when a UI is part of the deliverable.
-<!-- antislop:end -->
-
-## Agent memory
-
-- At session start, read `.memory/README.md` (private, git-ignored).
-- Before ending a session that changed something or left work unfinished, update `.memory/handoff.md`.
-- Product and engineering decisions go in `docs/adr/`; the owner's preferences about agent work go in `.memory/decisions.md`.
+## Docs
+- `README.md`, `docs/README.md` (index), `docs/MAINTENANCE.md`, `slice/README.md`
